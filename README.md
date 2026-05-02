@@ -1,0 +1,73 @@
+# Metriq Visualizer v1.10.16
+
+It turns local audio, video, CSV, TSV, and XLSX data into interactive 3D geometry that you can scrub, inspect, and export as an MP4.
+
+## About Metriq
+
+Metriq builds technology intended to support real-world progress. The visual language behind this project reflects that broader design philosophy: clean, technical, and forward-looking.
+
+## Features
+- Local audio and video analysis
+- Local CSV, TSV, and XLSX import for numeric datasets
+- Formula-based mapping for X, Y, Z, color, and size
+- Interactive geometry playback and timeline scrubbing
+- Optional smooth spline path rendering for line and tube modes
+- Save and reopen visualizer projects as `.mvproj`
+- Save and reuse visualizer presets as `.mvpreset`
+- Visualizer behavior presets are loaded from the local `presets/` directory next to the app. Add your own `.mvpreset` files there to populateg the list.
+- Legacy `.bgl` project files can still be opened
+- Feature reference panel and mapped trace panels
+- Professional dark-mode interface
+- MP4 export presets in:
+  - 1280×720 landscape
+  - 1920×1080 landscape
+  - 1080×1920 vertical
+
+## Input notes
+Open a media file to extract a feature set and build geometry.
+
+Open a table file with at least one numeric column to map imported values into geometry. Imported columns are available as formula-ready features, and the table importer also derives helper features such as `pc1`, `pc2`, `pc3`, `magnitude`, `column_mean`, and `delta_magnitude`.
+
+## Formula examples
+For media:
+- `pc1`
+- `0.7*mfcc_1 + 0.3*chroma_mean`
+- `smooth(spectral_flux, 5)`
+
+For tabular data:
+- `input_1`
+- `mean(input_1, input_2)`
+- `pc1`
+- `delta_magnitude`
+
+Supported functions: `abs`, `sqrt`, `log`, `log1p`, `exp`, `clip`, `smooth`, `mean`, `avg`, `sum`, `max`, `min`
+
+## Install (Linux)
+```bash
+sudo apt update
+sudo apt install ffmpeg python3-pip libgl1 libegl1 libxkbcommon-x11-0 libxcb-cursor0 libpulse0
+
+cd metriq_visualizer_v1_10_16
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python metriq_visualizer_app.py
+```
+
+Or:
+```bash
+./run_linux.sh
+```
+## Install (Windows)
+1. Download and install Python 3.10 or higher from https://www.python.org/downloads/windows/
+2. Download and install FFmpeg from https://ffmpeg.org/download.html#build-windows
+3. Add FFmpeg's `bin` directory to your system PATH environment variable
+4. Open Command Prompt and run:
+```cmd
+cd path\to\metriq_visualizer_v1_10_16
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python metriq_visualizer_app.py
+``` 
+Or double-click `run_windows.bat` in the project directory. 
